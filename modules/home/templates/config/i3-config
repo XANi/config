@@ -11,9 +11,14 @@ set $alt Mod1
 <%
 xrandr_left  = @xrandr_left
 xrandr_right = @xrandr_right
+# only use fallback if it is not one of main screens
+xrandr_fallback = [xrandr_left, xrandr_right].include?(@xrandr_fallback) ? false : @xrandr_fallback
 %>
 set $screen_left <%= xrandr_left %>
 set $screen_right <%= xrandr_right %>
+<% if xrandr_fallback -%>
+set $screen_fallback <%= xrandr_fallback %>
+<% end -%>
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -174,7 +179,7 @@ wspace =  {
 
 <% wspace.each do |id, v| %>
 # ID: <%= id %>
-workspace "<%= v["name"] %>"         output <%= v["out"] %>
+workspace "<%= v["name"] %>"         output <%= v["out"] %><% if xrandr_fallback %> $screen_fallback<% end %>
 bindsym $mod+<%= v["key"] %> workspace <%= v["name"] %>
 bindsym $mod+Shift+<%= v["key"] %> move container to workspace <%= v["name"] %>
 <% end %>
@@ -220,6 +225,10 @@ bar {
     # 'primary' does not work :(
     tray_output  $screen_left
     output $screen_left
+<% if xrandr_fallback -%>
+    tray_output  $screen_fallback
+    output $screen_fallback
+<% end -%>
      # disable scrollwheel desktop change
      bindsym button4 nop
      bindsym button5 nop

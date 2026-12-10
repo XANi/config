@@ -1,0 +1,41 @@
+#!/usr/bin/perl
+# puppet managed template, for more info 'puppet-find-resources $filename'
+# <%=  __FILE__.gsub(/.*?modules\//,'puppet://modules/') %>
+#
+# autorandr postswitch hook: i3 moves workspaces off disconnected outputs but never
+# moves them back, so put each workspace on the first active output from its
+# "workspace ... output A B" line in i3 config
+use strict;
+use warnings;
+use JSON::PP;
+
+my $config = "$ENV{HOME}/.config/i3/config";
+open(my $fh, '<', $config) or die "can't open $config: $!";
+my (%var, %want);
+while (<$fh>) {
+    if (/^set\s+(\$\S+)\s+(\S+)/) {
+        $var{$1} = $2;
+    }
+    elsif (/^workspace\s+"([^"]+)"\s+output\s+(.+?)\s*$/) {
+        $want{$1} = [ map { $var{$_} // $_ } split /\s+/, $2 ];
+    }
+}
+close($fh);
+
+my $json = JSON::PP->new->utf8;
+my %active = map { $_->{name} => 1 }
+    grep { $_->{active} } @{ $json->decode(`i3-msg -t get_outputs`) };
+my $workspaces = $json->decode(`i3-msg -t get_workspaces`);
+
+my @cmd;
+my $focused;
+for my $ws (@$workspaces) {
+    $focused = $ws->{name} if $ws->{focused};
+    next unless $want{ $ws->{name} };
+    my ($target) = grep { $active{$_} } @{ $want{ $ws->{name} } };
+    next if !$target || $target eq $ws->{output};
+    push @cmd, qq{workspace --no-auto-back-and-forth "$ws->{name}"}, "move workspace to output $target";
+}
+exit 0 unless @cmd;
+push @cmd, qq{workspace --no-auto-back-and-forth "$focused"} if $focused;
+system('i3-msg', join('; ', @cmd)) == 0 or die "i3-msg failed\n";

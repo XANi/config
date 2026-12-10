@@ -15,7 +15,11 @@ class home::config (
     }
 
     if $dmi.dig('chassis','type') =~ /aptop|otebook|ablet/ {
-        ensure_packages(['light'])
+        ensure_packages(['light','autorandr'])
+        home::config::file { 'autorandr-postswitch':
+            target => '.config/autorandr/postswitch',
+            mode   => '755',
+        }
     } else {
         include home::tweaks::disable_maccel
     }
@@ -113,6 +117,7 @@ class home::config (
         '.config/dunst':;
         '.config/mpv':;
         '.config/i3':;
+        '.config/autorandr':;
         '.config/autostart':;
         '.config/conky':;
         '.config/rofi':;
@@ -183,6 +188,7 @@ define home::config::file (
     require home::vars
     $xrandr_left          = $home::vars::xrandr_left
     $xrandr_right         = $home::vars::xrandr_right
+    $xrandr_fallback      = $home::vars::xrandr_fallback
     $i3_composite         = $home::vars::i3_composite
     $i3_composite_backend = $home::vars::i3_composite_backend
     $git                  = $home::vars::git

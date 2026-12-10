@@ -9,6 +9,9 @@ class home::vars (
     $git_work             = lookup('git_work'),
     $xrandr_left          = lookup('xrandr_left',undef,undef,"DisplayPort-2"),
     $xrandr_right         = lookup('xrandr_right',undef,undef,"HDMI-A-0"),
+    # output used when xrandr_left/right are not connected (e.g. laptop undocked)
+    $xrandr_fallback      = lookup('xrandr_fallback',undef,undef,
+        $facts.dig('dmi','chassis','type') =~ /aptop|otebook|ablet/ ? { true => 'eDP-1', default => false }),
     $i3_composite         = lookup('i3_composite',undef,undef,true),
     $i3_composite_backend = lookup('i3_composite_backend',undef,undef,false),
     $gpgid                = lookup('gpgid'),
