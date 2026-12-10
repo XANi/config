@@ -15,7 +15,7 @@ class home::config (
     }
 
     if $dmi.dig('chassis','type') =~ /aptop|otebook|ablet/ {
-        ensure_packages(['light','autorandr'])
+        ensure_packages(['light'])
         home::config::file { 'autorandr-postswitch':
             target => '.config/autorandr/postswitch',
             mode   => '755',

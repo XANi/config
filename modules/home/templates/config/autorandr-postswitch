@@ -5,6 +5,7 @@
 # autorandr postswitch hook: i3 moves workspaces off disconnected outputs but never
 # moves them back, so put each workspace on the first active output from its
 # "workspace ... output A B" line in i3 config
+# autorandr package and profile setup instructions: util::mobile::laptop (puppet-modules)
 use strict;
 use warnings;
 use JSON::PP;
