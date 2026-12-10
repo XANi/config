@@ -144,7 +144,6 @@ class desktop::efi {
     ensure_packages([
         'thunderbird'
     ])
-    realize Apt::Source['hashicorp']
     realize Apt::Source['microsoft']
     realize Apt::Source['main-testing']
     ssl::cert {'efi':;}
