@@ -2,6 +2,7 @@ class home::config (
     $multiplex_ssh = lookup('multiplex_ssh',undef,undef, false),
     $ssh_canonical_domains = lookup('ssh_canonical_domains',undef,undef,['zxz.li'])
 ) {
+
     include home::common
     require home::vars
     $homedir = $home::common::homedir

@@ -418,7 +418,7 @@ bindsym XF86AudioPrev exec playerctl previous
 #exec --no-startup-id  "dropbox start"
 
 # WFH
-<% if @type =~ /book/ %>
+<% if @dmi['chassis']['type'] =~ /book/ %>
 exec --no-startup-id nm-applet
 <% end %>
 exec --no-startup-id xscreensaver
@@ -426,7 +426,7 @@ exec --no-startup-id diodon
 exec --no-startup-id flameshot
 exec --no-startup-id kopia-ui
 
-<% if @type =~ /book/ %>
+<% if @dmi['chassis']['type'] =~ /book/ %>
 # for some reason conky sometimes segfaults if it is started too early, probably because of no network...
 exec --no-startup-id bash -c 'sleep 120 ;LC_ALL=C.UTF-8 conky'
 exec --no-startup-id bash -c 'sleep 120 ;LC_ALL=C.UTF-8 conky --config /home/xani/.config/conky/conky2.conf'

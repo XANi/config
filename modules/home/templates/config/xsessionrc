@@ -80,7 +80,7 @@ fi
 setxkbmap pl+hyper_muhenkan
 #xmodmap ~/.xmodmap
 
-<% if @type =~ /otebook/ %>
+<% if @dmi['chassis']['type'] =~ /otebook/ %>
 # man synaptics
 # fix for synaptic mouse clicking
 synclient TapButton1=1
