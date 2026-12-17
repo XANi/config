@@ -47,9 +47,9 @@ class desktop {
             schedule_run => 3600,
             poll_interval => 600,
             ;
-        'emacs::org':;
+        #'emacs::org':;
         'emacs':;
-        'emacs::wl':;
+        #'emacs::wl':;
         'env':;
         'fonts':;
         'home':;
