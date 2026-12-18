@@ -186,7 +186,6 @@ node hydra {
     realize Apt::Source['google-cloud-sdk']
     realize Apt::Source['microsoft']
     realize Apt::Source['main-testing']
-    realize Apt::Source['hashicorp']
     realize Apt::Source['brave']
     realize Apt::Source['opentofu']
     include dota2
