@@ -7,3 +7,7 @@
 # g - frames, must be even
 F2 af toggle "lavfi=[dynaudnorm=f=500:g=41:n=0:p=0.95:m=5:s=20]"
 F3 af toggle "volume=softclip=yes"
+
+# right click pauses (mpv 0.40+ put the context menu there), menu moved to middle click
+MBTN_RIGHT cycle pause
+MBTN_MID script-binding select/context-menu
